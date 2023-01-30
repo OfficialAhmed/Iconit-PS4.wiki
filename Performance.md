@@ -1,3 +1,5 @@
+I've been enhancing the techniques to cache the data, ever since the release of `Iconit v4`. Finally abled to implement a faster way to do so and here's why the upcoming release is going to be much faster in terms of the caching performance. The process goes as follows:
+
 # Game Titles caching process
 
  1. Read PS4 directories' names for **`GAME IDs`**.
@@ -76,4 +78,34 @@ The following performance recorded by `CProfiler Python 3.11`. Shows how many ti
 We can already see the difference in the number of function calls. The new implementation has fewer function calls, less runtime, time complexity, and much efficient. However, some games aren't in the DB such `homebrews` & `system apps` those will collect the information from the PS4 using the first method. Although its a bit complicated and irrelevant, I'm working on refactoring and reimplement it entirely using new techniques and data structures. 
 
 >Note: the runtime is in (ms) and might seem it's no big deal, because it was logged for 60 games and from a local host, not directly from PS4 FTP. The larger the number of games the bigger the difference.
-_______________
+
+***
+
+
+# Uploading process
+
+1. Navigate to Game folder via the FTP
+2. Validate the image selected by user (most importantly the size >= 512)
+3. Count the number of icons required (Both `DDS` & `PNG`)
+4. Duplicate the user selected image
+5. Backup the image before uploading
+6. Upload and overwrite all to PS4
+
+# Records
+The following performance recorded by `Perf_counter Python 3.11`. 
+The following process heavily depend on `CONNECTION SPEED` & `IMAGE SIZE`
+
+## ICON0
+|               |local FTP         | PS4 FTP    |  
+|---------------|------------------|------------|
+|1       	|0.2115            |1.1958      |
+|2              |0.3873        	   |0.7005  	|
+|AVG(seconds)   |0.2994	           |0.9482     	|
+
+## PIC1
+|               |local FTP         | PS4 FTP    |  
+|---------------|------------------|------------|
+|1       	|-                 |7.8837      |
+|2              |-        	   |6.4363  	|
+|AVG(seconds)   |-	           |7.1600     	|
+
