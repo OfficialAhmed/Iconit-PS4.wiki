@@ -1,6 +1,4 @@
-# Iconit v5 performance
-
-I've been enhancing the techniques to cache the data, ever since the release of `Iconit v4`. Finally abled to implement a faster way to do so and here's why the upcoming release is going to be much faster in terms of the caching performance. The process goes as follows:
+# Game Titles caching process
 
  1. Read PS4 directories' names for **`GAME IDs`**.
  2. Fetch **`IDs`** according to user's choice of the homebrews turned on/off.
